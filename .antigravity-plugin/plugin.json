@@ -1,0 +1,17 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "elevenlabs",
+  "displayName": "ElevenLabs",
+  "version": "0.5.0",
+  "description": "ElevenLabs voice AI — text-to-speech, voice agents, and speech engine skills, agent management via the ElevenLabs hosted MCP server, plus Architect skills for building and iterating on ElevenLabs agents.",
+  "logo": "assets/logo.png",
+  "author": {
+    "name": "ElevenLabs",
+    "url": "https://elevenlabs.io"
+  },
+  "homepage": "https://elevenlabs.io",
+  "repository": "https://github.com/elevenlabs/plugin",
+  "license": "MIT",
+  "keywords": ["elevenlabs", "text-to-speech", "voice", "audio", "ai", "tts", "voice-agents", "mcp"],
+  "skills": ["./skills/general", "./skills/mcp", "./architect/skills"]
+}

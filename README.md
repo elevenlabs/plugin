@@ -1,6 +1,6 @@
 # ElevenLabs Plugin
 
-Voice AI capabilities for your coding agent — powered by [ElevenLabs](https://elevenlabs.io). Works with **Cursor**, **Claude Code**, and **OpenAI Codex**.
+Voice AI capabilities for your coding agent — powered by [ElevenLabs](https://elevenlabs.io). Works with **Claude Code**, **OpenAI Codex**, **Grok Build** (formerly Cursor), **Antigravity**, and **GitHub Copilot CLI**, with a fallback install for any other agent.
 
 ## What's included
 
@@ -73,7 +73,7 @@ Architect also ships one command: [/thermo-nuclear-agent-triage-burndown](archit
 
 ### MCP Server
 
-The [ElevenLabs hosted MCP server](https://api.us.elevenlabs.io/v1/mcp) — no local install, no API key. Your agent authenticates with your ElevenLabs account over OAuth and gets access to agent management (create, update, list, duplicate, delete agents; inspect widget config, links, and knowledge base size; estimate LLM usage) and text-to-speech generation. Configured in [mcp.json](mcp.json) for Cursor, [.claude-plugin/mcp.json](.claude-plugin/mcp.json) for Claude Code, and [.codex-plugin/mcp.json](.codex-plugin/mcp.json) for Codex.
+The [ElevenLabs hosted MCP server](https://api.us.elevenlabs.io/v1/mcp) — no local install, no API key. Your agent authenticates with your ElevenLabs account over OAuth and gets access to agent management (create, update, list, duplicate, delete agents; inspect widget config, links, and knowledge base size; estimate LLM usage) and text-to-speech generation. Configured in [mcp.json](mcp.json) for Grok Build, [.claude-plugin/mcp.json](.claude-plugin/mcp.json) for Claude Code and GitHub Copilot CLI, [.codex-plugin/mcp.json](.codex-plugin/mcp.json) for Codex, and [mcp_config.json](mcp_config.json) for Antigravity.
 
 ## Installation
 
@@ -90,7 +90,7 @@ so I can approve it in my browser.
 
 ### Install manually
 
-Follow [INSTALL.md](INSTALL.md). It has the steps for Claude Code, Codex and Cursor, and for installing only the skills. Inside Claude Code, that is `/plugin marketplace add elevenlabs/plugin`, then `/plugin install elevenlabs@elevenlabs`, then `/mcp` to sign in.
+Follow [INSTALL.md](INSTALL.md). It has the steps for Claude Code, Codex, Grok Build (formerly Cursor), Antigravity and GitHub Copilot CLI, a fallback for any other agent, and the steps for installing only the skills. Inside Claude Code, that is `/plugin marketplace add elevenlabs/plugin`, then `/plugin install elevenlabs@elevenlabs`, then `/mcp` to sign in.
 
 To work on the plugin itself, load it from a checkout: `claude --plugin-dir /path/to/plugin`
 
