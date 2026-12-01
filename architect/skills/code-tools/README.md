@@ -8,7 +8,7 @@ Triggers: "write a code tool", "code tools", "ElevenLabs code tool", "egress wit
 
 | File | Purpose | Loaded by |
 |---|---|---|
-| `SKILL.md` | Entrypoint. Canonical `ctx` API, constraints, intake questions, fixed output template, anti-patterns. | Claude Code, Cowork, Cursor — when triggered |
+| `SKILL.md` | Entrypoint. Canonical `ctx` API, constraints, intake questions, fixed output template, anti-patterns. | Claude Code, Cowork, Grok Build — when triggered |
 | `examples.md` | Five full patterns: field-minimizing lookup, bounded poll, `Promise.all`, auth-connection logging, secret-based API key. | On demand when implementing a matching pattern |
 | `local-executor.mjs` | Runs a generated tool module locally against a mocked `ctx`. | Manually, via `node local-executor.mjs ...` |
 | `ctx.example.json` | Sample `ctx` fixture (`args` / `secrets` / `config` / `auth_connections`) for `local-executor.mjs`. Copy to `ctx.local.json` (gitignored) to fill in real values. | Loaded by `local-executor.mjs` by default |
@@ -45,9 +45,9 @@ ln -s /path/to/plugin/architect/skills/code-tools ~/.claude/skills/code-tools
 
 No API keys are stored in this skill. Credentials are mapped in the ElevenLabs UI **Context object** when you configure the tool.
 
-### 3. Cursor
+### 3. Grok Build (formerly Cursor)
 
-Cursor discovers project skills under `.cursor/skills/`. Symlink or copy:
+Grok Build discovers project skills under `.cursor/skills/`. Symlink or copy:
 
 ```bash
 mkdir -p .cursor/skills
@@ -55,7 +55,7 @@ ln -s /path/to/plugin/architect/skills/code-tools .cursor/skills/code-tools
 # or: cp -r /path/to/.../skills/code-tools .cursor/skills/
 ```
 
-Cursor reads `SKILL.md` frontmatter and pulls the skill in when the chat matches. `examples.md` loads on demand when the skill instructs the agent to read it.
+Grok Build reads `SKILL.md` frontmatter and pulls the skill in when the chat matches. `examples.md` loads on demand when the skill instructs the agent to read it.
 
 ## Requirements
 
