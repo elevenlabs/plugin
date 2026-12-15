@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "elevenlabs",
   "displayName": "ElevenLabs",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "ElevenLabs voice AI — text-to-speech, voice agents, and speech engine skills, agent management via the ElevenLabs hosted MCP server, plus Architect skills for building and iterating on ElevenLabs agents.",
   "author": {
     "name": "ElevenLabs",
