@@ -1,6 +1,6 @@
 ---
 name: creative-studio
-description: Generate and edit media through the connected ElevenLabs MCP server — speech, images, video, music, and transcription. Use when the user asks to generate a voiceover, image, video, or soundtrack, edit an image, or transcribe audio directly, rather than writing application code. Requires the ElevenLabs MCP server bundled with this plugin.
+description: Generate and edit media through the connected ElevenLabs MCP server — speech, voice cloning, images, video, music, and transcription. Use when the user asks to generate a voiceover, image, video, or soundtrack, clone a voice, edit an image, or transcribe audio directly, rather than writing application code. Requires the ElevenLabs MCP server bundled with this plugin.
 license: MIT
 ---
 
@@ -26,11 +26,30 @@ skills instead (`text-to-speech`, `music`, `sound-effects`, `speech-to-text`).
 
 ## Speech
 
-- `voice_id` is required and only ever comes from `creative_list_voices` (or
-  the user) — never from memory. Pick a voice matching what the user described;
-  if they gave no hint, pick a clear general-purpose voice rather than asking.
+- `voice_id` is required and only ever comes from `creative_list_voices`,
+  `voices_list_mine` (or the user) — never from memory. Pick a voice matching
+  what the user described; if they gave no hint, pick a clear general-purpose
+  voice rather than asking.
 - Default model: `eleven_multilingual_v2`. Use `eleven_v3` when the script uses
   inline audio direction tags like `[whispering]` or `[laughs softly]`.
+
+## Voice cloning
+
+- When the user wants to clone a voice, call `voices_clone_in_browser` straight
+  away: it only returns a link, so there is nothing to confirm first. Show the
+  `url` exactly as given. On that page the user records or uploads the sample,
+  confirms they have the right to clone it, and saves the voice. No tool takes
+  an audio sample, and you can't confirm consent for them.
+- When they say the voice is saved, call `voices_list_mine`. It lists the
+  voices the workspace made itself (cloned, designed, professional), newest
+  first, and each `voice_id` works with `creative_generate_speech`. Stock and
+  Voice Library voices come from `creative_list_voices` instead.
+- `requires_upgrade: true` means the plan can't save a clone yet: the page
+  previews for free and offers the upgrade. `status: voice_slots_full` returns
+  no clone link: give the user the `manage_url` to delete voices or upgrade.
+  A voice with `needs_verification: true` can't speak until the user finishes
+  at its `verify_url`.
+- Both tools spend no credits and take no `context` parameter.
 
 ## Images
 
