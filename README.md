@@ -32,7 +32,7 @@ MCP skills:
 | Skill | Description |
 |-------|-------------|
 | [agents-platform](skills/mcp/agents-platform/SKILL.md) | Create, configure, test, and deploy voice agents via the bundled MCP server |
-| [creative-studio](skills/mcp/creative-studio/SKILL.md) | Generate speech, images, and video, and transcribe audio via the bundled MCP server |
+| [creative-studio](skills/mcp/creative-studio/SKILL.md) | Generate speech, images, and video, clone a voice, and transcribe audio via the bundled MCP server |
 
 Architect skills:
 
